@@ -5,8 +5,8 @@ This mod replaces the SP12 sound memory (RAM and ROM) with two 512KB SRAMs altho
 **BEFORE YOU START**
 - Acknowledge that you're doing this at your own risk. You're responsible for your own safety and your machine. Make sure you don't work on the machine while it's plugged into mains power and that you follow ESD precautions.
 - Tools - you'll need soldering skills, a decent iron and a TL866ii programmer for the 16V8 and the firmware EPROMs.
-- Get some antistatic IC storage tubes for your removed RAM chips, factory sound ROMs and IC48 (74HCT138)
-- Note that in doing this mod, the factory ROM sounds and Cassette saving/loading are gone 
+- Get some antistatic IC storage tubes for your removed RAM chips, factory sound ROMs and IC48 (74HCT138).
+- Note that in doing this mod, the factory ROM sounds are gone (V3.1) and Cassette, Disk and SMPTE are gone (V3.3). 
 - Note that if you've saved any beats using factory sounds, those sounds will be gone also. The new firmware clears any data that references ROM sounds.
 - The PCB is quite large and includes some sensitive components. I suggest buying an ESD-safe mat to work on.
 
@@ -57,28 +57,28 @@ CN3               36-way IDC pin header    https://www.digikey.com.au/en/product
 6. **Non-turbo only:** Program the jed file from the repo to a 16V8 GAL and replace the PAL at IC62.
 7. Remove IC114 (ROM A 27C128) and IC115 (ROM B 27C64) and program the ROM A and ROM B files from the repo to new 27C128 and 27C64.
 8. Check if your PCB has ECO 144 on the top or bottom of the main PCB. Refer to pages 94-95 of the SP12 Service Manual and ECO144.jpg in the repo for reference. ECO 144 connects a 1k resistor via fly wire between pin 2 of IC83 and pin 5 of IC48 and a 0.1uF cap between IC48 pins 5 and 8.
-9. Remove the capacitor connected to pins 5 and 8 of IC48 (applies to ECO144 on either top or bottom).
-10. If ECO144 is on the bottom side of your PCB, remove the 1k resistor and flywire and connect one end to IC83 pin 2 on the top side.
+9. If ECO144 is on the bottom side of your PCB, skip ahead to step 13.
 11. If ECO144 is on the top side of your PCB, desolder the flywire from pin 5 of IC48.
 12. Remove IC48.
-13. Solder a 36-way pin header to both CN2 and CN3.
+13. Solder a 36-way pin header to both CN2 and CN3, this may require using some braid to remove solder from the pin headers.
 
  **Bulding and connecting the board**
-1. Build the Rambo PCB as per the schematic in the repo. Ensure CN2 is populated with a female IDC on the underside of the PCB and CN3 is populated with a pin header on the top side of the PCB.
+1. Build the Rambo PCB as per the schematic in the repo. Ensure CN2 is populated with a female IDC on the underside of the PCB and CN3 is populated with a pin header on the top side of the PCB. NOTE: C5 is only required if ECO144 was on the top of your main PCB.
 2. Make the 36-way and 16-way ribbon cables as per the BOM, ensuring pin 1 is at the top left of all connectors.
 3. Check chip orientation and us a multimeter to ensure there are no shorts between +5VS and GND. Best to also check every connection is as per the schematic.
 4. Connect a 36-way ribbon cable from CN3 on the SP12 PCB to the Rambo PCB.
 5. Connect a 16-way ribbon cable from IC48 socket to J1.
 6. Connect the Rambo PCB to the SP12 PCB via CN2 on the underside of the Rambo PCB.
-7. Connect the other end of the flywire from IC83 pin 2 to J2 (single pin header). There's no need to buy a pin, just feed the end of the wire up through the underside of the PCB and solder on top of the Rambo PCB.
+7. If ECO 144 is on the top side of your PCB, connect the other end of the flywire from IC83 pin 2 to J2 (single pin header). There's no need to buy a pin, just feed the end of the wire up through the underside of the PCB and solder on top of the Rambo PCB.
 
  **Reassembling your SP12**
 1. Place the SP12 PCB back in the chassis.
 2. Replace all 1/4" jack screws.
 3. Replace all PCB screws.
 4. Screw VR4 back to the chassis.
-5. Reconnect CN1, CN5, CN6 and replace the top shell.
-6. Clear all sound and sequence memory.
-7. Let her rip!
+5. Burn your Rambo ready firmware of choice and replace the V2.6 factory ROMs with ROM A (left) and ROM B (right).
+6. Reconnect CN1, CN5, CN6 and replace the top shell.
+7. Clear all sound and sequence memory.
+8. Let her rip!
 
 Please raise an issue in the repo if I've missed any steps.
