@@ -1,35 +1,50 @@
 SP-12 Rambo 3.1: release notes
 
 1. What it is
-V3.1 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound memory PCB. It is based on V2.6 and retains most of the original features.
+V3.1 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound memory PCB. It is based on V2.6 and retains practically all original features.
 
 2. Requirements
-- The 20s PCB with all sound ROMs and RAMs removed (program/sequence ROMs/RAMs remain)
-- The firmware no longer checks for turbo or non-turbo and is not compatible with a standard SP12 or SP12 Turbo.
-- The Turbo PAL bust be fitted at IC62 and sequence RAMs at IC117-IC119.
-- SP12_RAMBO_V3.1_ROM_A.bin burned to a 27C128 at IC114 and SP12_RAMBO_V3.1_ROM_B.bin burned to a 278C64 at IC115.
-- Clear all sounds and sequences after installing any new revision.
+- The Rambo 20-second sound memory board, with all factory sound ROMs and sound RAMs removed (the sequence RAMs stay).
+- On an SP-12 that is not a Turbo: the Turbo PAL at IC62 and the three Turbo sequence RAMs at IC117-IC119.
+- The firmware checks for neither: it is not for an SP-12 or SP-12 Turbo without them.
+- ROM A: SP12_Rambo_v3.1_ROM_A_27C128.bin on a 27C128 at IC114.
+- ROM B: SP12_Rambo_v3.1_ROM_B_27C64.bin on a 27C64 at IC115.
+- For save files, any of: a cassette recording, a 1541-type disk drive, or MIDI with the SP-12 MIDI
+  Disk page or the SP12 app for Android.
+- Save your sounds and sequences first; after installing, run Clear All Memory (SET-UP 23, then 12, then YES) and load
+  them back.
 
 3. Changes from V2.6
-- 20 seconds of sample memory in eight banks of 2.5s. Maximum per sample length remains 2.5s. 
-- Mem Remaining updated to count all 20s of available sound memory.
-- No factory sounds available as the ROMs have been removed.
-- All 32 pads are now user pads from A1 to D8 and can be assigned when sampling. Default decay, tune range and truncate now work on all pads.
-- On the sample -assign voice screen and the loop/truncate screens, both the number pad and the drum pads may be used to select the sound.
-- Entering the sample screen defaults to the first empty pad from A1.
-- All odd numbered pads default to output 7 and all even numbered pads default to output 8.
-- Default tempo is now 90.0 bpm after clear all memory. Stored songs still retain their saved tempo.
-- Dynamic buttons are off by default after clear all memory.
-- Sampling threshold set to the start of the second character on the LCD after clear all memory so arming won't start sampling if your SP12 input is a little noisy.
-- There was a bug where if a sound was still decaying when loading from MIDI starts, part of the incoming data could go to the wrong memory bank. This has been fixed.
-- The full 20s will now save to 5 disks. A counter has been added for disk selection so the correct disk number appears in the prompt.
-- Load sound # has also been updated to select the correct disk number.
-- If the incorrect disk is selected, the refusal message has been changed from "Wrong File Type" to "Insert Disk #X".
-- There was a bug in the sequence catalog that would exclude certain segments. This has been fixed.
-- There was a bug in the sequence catalog that continue to display segments that have been deleted. This has been fixed.
-- Cassette save/load has been removed. Disk - 1 now displays "Cassette Gone".
-- The turbo/non-turbo check has also been removed.
-- Memory management has been designed so that the first two 2.5s samples will populate banks 6 and 7. This may enable compatibility with V2.6 but as soon as banks 0, 1, 2, 3, 4 or 5 are used saves won't be compatible.
+- 20 seconds of sample memory in eight banks of 2.5 seconds. One sample is still max 2.5 s.
+- Mem Remaining (SET-UP 23, then 13) counts all 20 seconds.
+- A new sample goes into the emptiest bank with length is set to maximum, otherwise it goes into the fullest bank it fits in.
+- No factory sounds - all 32 pads take samples and Clear Sound Memory (SET-UP 23, then 15) leaves them all empty.
+- Pads are named "A1" to "D8" on every screen.
+- Default Decay, DK/Tune Range (SET-UP 23, then 20) and Truncate work on every sound, and erasing any sound frees its
+  memory.
+- Sampling opens on the first empty pad from A1.
+- On the sample target screen (SAMPLE, then 2) and in Truncate (SET-UP 19), keys 1-8 or a pad pick pad 1-8 of the pad
+  bank shown.
+- An emptied pad always gets the same settings (output 7 or 8, alternating, and the default level).
+- Cassette (CASSETTE/DISK 1) - a sound file can hold all 20 seconds (about 51 minutes of tape).
+- 1541 disk (CASSETTE/DISK 2) - a full 20-second sound save fills 5 disks, and Save Sounds marks each further disk with
+  its number (about 80 mins for a full 20s save).
+- At "Insert Disk #" a wrong disk is refused and the same prompt comes back (YES to try again, NO to stop). v2.6 would end
+  with "Wrong File Type".
+- MIDI (CASSETTE/DISK 3): a full 20-second sound save is one transfer (about 5.5 mins for a full 20s save).
+- A v2.6 sound file loads with its factory ROM sounds as empty pads.
 
-4. Free ROM space
-- 755 bytes of free space remain in ROM B for any future modifications or additional features.
+4. Bug fixes from v2.6
+- Tap tempo reads taps input at 95 at 95.0 (v2.6 showed 95.0 and 94.0)
+- Time Signature screen - with swing other than 50% no longer fills the display with junk and loses your keys.
+- STEP mode - leaving it with SET-UP, CASSETTE/DISK or SYNC no longer drops the step you have just entered.
+- Verify Sequences after power-up compares the songs too (v2.6 said "Verify OK" for a changed song).
+- Verify Sequences on cassette shows "Verify MISMATCH" for a difference (v2.6 stopped reading and showed "Complete").
+- A damaged or cut-short sequence file - editing its damaged segment or song no longer overwrites the rest of memory.
+- The sequence catalog lists exactly the segments a file holds (v2.6 missed about one in 256 and listed erased ones).
+- "Insert Disk #" shows the real disk number (v2.6 only ever shows "#2" for additional disks).
+- Load Sound # of a sound on disk 3 or later loads it correctly (v2.6 played noise).
+- MIDI loads and saves - a sound still decaying can no longer corrupt a MIDI transfer.
+- Mem Remaining counts memory bank 6 correctly (v2.6 was incorrect when that bank alone was full).
+- SMPTE drop-frame skips the right frames (v2.6 skipped them after only a few minute values).
+- Cassette - a read that asks for no blocks ends cleanly instead of running into random code.
