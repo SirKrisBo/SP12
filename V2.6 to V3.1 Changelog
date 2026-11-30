@@ -9,8 +9,7 @@ V3.1 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound m
 - The firmware checks for neither: it is not for an SP-12 or SP-12 Turbo without them.
 - ROM A: SP12_Rambo_v3.1_ROM_A_27C128.bin on a 27C128 at IC114.
 - ROM B: SP12_Rambo_v3.1_ROM_B_27C64.bin on a 27C64 at IC115.
-- For save files, any of: a cassette recording, a 1541-type disk drive, or MIDI with the SP-12 MIDI
-  Disk page or the SP12 app for Android.
+- For save files, any of: a cassette recording, a 1541-type disk drive, or MIDI with the SP-12 MIDI Disk page or the SP12 app for Android.
 - Save your sounds and sequences first; after installing, run Clear All Memory (SET-UP 23, then 12, then YES) and load
   them back.
 
