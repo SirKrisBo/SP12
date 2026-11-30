@@ -10,8 +10,7 @@ V3.1 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound m
 - ROM A: SP12_Rambo_v3.1_ROM_A_27C128.bin on a 27C128 at IC114.
 - ROM B: SP12_Rambo_v3.1_ROM_B_27C64.bin on a 27C64 at IC115.
 - For save files, any of: a cassette recording, a 1541-type disk drive, or MIDI with the SP-12 MIDI Disk page or the SP12 app for Android.
-- Save your sounds and sequences first; after installing, run Clear All Memory (SET-UP 23, then 12, then YES) and load
-  them back.
+- Save your sounds and sequences first; after installing, run Clear All Memory (SET-UP 23, then 12, then YES) and load them back.
 
 3. Changes from V2.6
 - 20 seconds of sample memory in eight banks of 2.5 seconds. One sample is still max 2.5 s.
@@ -19,17 +18,13 @@ V3.1 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound m
 - A new sample goes into the emptiest bank with length is set to maximum, otherwise it goes into the fullest bank it fits in.
 - No factory sounds - all 32 pads take samples and Clear Sound Memory (SET-UP 23, then 15) leaves them all empty.
 - Pads are named "A1" to "D8" on every screen.
-- Default Decay, DK/Tune Range (SET-UP 23, then 20) and Truncate work on every sound, and erasing any sound frees its
-  memory.
+- Default Decay, DK/Tune Range (SET-UP 23, then 20) and Truncate work on every sound, and erasing any sound frees its memory.
 - Sampling opens on the first empty pad from A1.
-- On the sample target screen (SAMPLE, then 2) and in Truncate (SET-UP 19), keys 1-8 or a pad pick pad 1-8 of the pad
-  bank shown.
+- On the sample target screen (SAMPLE, then 2) and in Truncate (SET-UP 19), keys 1-8 or a pad pick pad 1-8 of the pad bank shown.
 - An emptied pad always gets the same settings (output 7 or 8, alternating, and the default level).
 - Cassette (CASSETTE/DISK 1) - a sound file can hold all 20 seconds (about 51 minutes of tape).
-- 1541 disk (CASSETTE/DISK 2) - a full 20-second sound save fills 5 disks, and Save Sounds marks each further disk with
-  its number (about 80 mins for a full 20s save).
-- At "Insert Disk #" a wrong disk is refused and the same prompt comes back (YES to try again, NO to stop). v2.6 would end
-  with "Wrong File Type".
+- 1541 disk (CASSETTE/DISK 2) - a full 20-second sound save fills 5 disks, and Save Sounds marks each further disk with its number (about 80 mins for a full 20s save).
+- At "Insert Disk #" a wrong disk is refused and the same prompt comes back (YES to try again, NO to stop). v2.6 would end with "Wrong File Type".
 - MIDI (CASSETTE/DISK 3): a full 20-second sound save is one transfer (about 5.5 mins for a full 20s save).
 - A v2.6 sound file loads with its factory ROM sounds as empty pads.
 
