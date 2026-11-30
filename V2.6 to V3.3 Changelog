@@ -1,0 +1,69 @@
+SP-12 Rambo 3.3: release notes
+
+1. What it is
+V3.3 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound memory PCB. It is the modified version of the V3.1 firware.
+
+2. Requirements
+- The Rambo 20-second sound memory board, with all factory sound ROMs and sound RAMs removed (the sequence RAMs stay).
+- On an SP-12 that is not a Turbo: the Turbo PAL at IC62 and the three Turbo sequence RAMs at IC117-IC119.
+- The firmware checks for neither: it is not for an SP-12 or SP-12 Turbo without them.
+- ROM A: SP12_Rambo_v3.3_ROM_A_27C128.bin on a 27C128 at IC114.
+- ROM B: SP12_Rambo_v3.3_ROM_B_27C64.bin on a 27C64 at IC115.
+- For save files, any of: a cassette recording, a 1541-type disk drive, or MIDI with the SP-12 MIDI Disk page or the SP12 app for Android.
+- Save your sounds and sequences first; after installing, run Clear All Memory (SET-UP 23, then 12, then YES) and load them back.
+
+3. Changes from V2.6
+
+3.1 Sampling
+- 20 seconds of sample memory in eight banks of 2.5 seconds. One sample is still max 2.5 s.
+- Mem Remaining (SET-UP 23, then 13) counts all 20 seconds.
+- A new sample goes into the emptiest bank with length is set to maximum, otherwise it goes into the fullest bank it fits in.
+- No factory sounds - all 32 pads take samples and Clear Sound Memory (SET-UP 23, then 15) leaves them all empty.
+- Pads are named "A1" to "D8" on every screen.
+- Default Decay, DK/Tune Range (SET-UP 23, then 20) and Truncate work on every sound, and erasing any sound frees its memory.
+- Sampling opens on the first empty pad from A1.
+- Input monitor on output 7 while the Sampling screen is up. Key 8 switches it off and on.
+- AutoTrunc (cuts a new take's silent tail) and Normalise (raises it to full level). Key 0 on the Sampling screen, <- / -> pick the item, YES on, NO off, ENTER back.
+
+3.1 Pads and Sounds
+- No factory sounds - all 32 pads take samples and Clear Sound Memory (SET-UP 23, then 15) leaves them all empty.
+- Default Decay, DK/Tune Range (SET-UP 23, then 20) and Truncate work on every sound, and erasing any sound frees its memory.
+- Truncate (SET-UP 19) also takes copies and slices. Keys 1-8 pick pad 1-8 of the bank shown, a pad picks the sound it plays, on the Start/End/Loop page a pad now picks the sound you change.
+- Chop - SET-UP 19, select a sound, ENTER, YES at "Chop y/n", select 2 to 8 empty pads, ENTER. Creates equal slices sharing the sound's memory.
+- Multi Pitch scales - SET-UP 11, a pad, <- / -> for chromatic, major, natural minor, harmonic minor, melodic minor, major pentatonic or minor pentatonic, ENTER. The pads now run low (pad 1) to high (pad 8), placed by the sound's Tune Range (LO = root pad 8, MID = root pad 4, HI = root pad 1).
+- Tune Range LO (SET-UP 23, then 20) reaches the sound's original pitch (one semitone higher than v2.6's LO).
+- Pad tunings (on the Tune page) are kept through power-off and saved in the sound file. Load Sounds, Load Sound # and Copy Sound bring them along. Clear All Memory and Clear Sound Memory reset them.
+- Live Mix - TUNE/MIX/MULTI three times ("*" top left); each fader sets one output's level, pads mute and unmute outputs.
+- Move Pad (SET-UP 23, then 14) - select the pad to move, select the pad it goes to, YES, the pads move or swap with everything that belongs to them, recorded segment notes included.
+- An emptied pad always gets the same settings (output 7 or 8, alternating, and the same level).
+
+3.2 Sequencing
+- Step grid - STEP, a pad, ENTER, line 2 shows the sound's steps and a pad turns its step on or off. <- / -> and SELECT move through the steps, TAP/REPEAT goes to step 1, hold RUN/STOP to play, STEP or ENTER leaves. Pads are now silent in step edit.
+- Count-in - on a segment screen while the sequencer is stopped, hold RECORD/EDIT, hold TAP/REPEAT, press RUN/STOP. One count in bar plays on the metronome, then recording starts.
+- Kill all sound - hold TAP/REPEAT, press RUN/STOP. Every sound stops at once, as does the segment or song.
+- Bar/Beat - while a segment plays or records, line 2 counts "Bar X Beat X" with the music.
+- Swing on 1/16 - SWING, -> to the grid field, ENTER, <- / -> for 1/16 or 1/8, ENTER. SWING leaves the screen. All percentage of swing are available for wither 1/16 or 1/8.
+
+3.3 Storage
+- MIDI only (CASSETTE/DISK 30-39) - a full 20-second sound save is one transfer.
+- Sound files - once a sound sits beyond the first 5 seconds of memory, the file gets a type of its own, which stock v2.6 refuses. A v2.6 sound file loads with its factory sounds as empty pads.
+
+3.4 Settings and Display
+- Defaults page (SET-UP 23, then 11) - key 1 keeps the current settings as your defaults, key 0 brings back the factory settings (v2.6's) at once. It keeps the tempo, Dynamic Buttons, Auto Correct, metronome, swing grid, input monitor, AutoTrunc, Normalise, sample length, threshold, input gain, MIDI channel, MIDI mode, Pitch Keys, and a new segment's time signature and length. Clear All Memory gives your defaults and never changes them.
+
+3.5 Removed
+- Cassette - CASSETTE/DISK 1 shows "Cassette Gone", and the hint reads "[30-39]".
+- 1541 disk drive - CASSETTE/DISK 2 shows "Disk Gone".
+- SMPTE sync and Write SMPTE - SYNC 3 shows "Sync: SMPTE Gone". Catalog Functions 14 is now Move Pad.
+- v2.6's step screen - the step grid takes its place (no several sounds at one step in one go, no ERASE + pad to delete).
+
+## 4. Bug fixes from v2.6
+- Tap tempo reads taps input at 95 at 95.0 (v2.6 showed 95.0 and 94.0)
+- Time Signature screen - with swing other than 50% no longer fills the display with junk and loses your keys.
+- STEP mode - leaving it with SET-UP, CASSETTE/DISK or SYNC no longer drops the step you have just entered.
+- Verify Sequences after power-up compares the songs too (v2.6 said "Verify OK" for a changed song).
+- A damaged or cut-short sequence file - editing its damaged segment or song no longer overwrites the rest of memory.
+- The sequence catalog lists exactly the segments a file holds (v2.6 missed about one in 256 and listed erased ones).
+- MIDI loads and saves - a sound still decaying can no longer corrupt a MIDI transfer.
+- Mem Remaining counts memory bank 6 correctly (v2.6 was incorrect when that bank alone was full).
+- "Make Truncation Permanent?" now comes only for sounds you moved a slider on. Doing so and pressign YES on V2.6 writes 5 silent samples into the wrong memory bank.
