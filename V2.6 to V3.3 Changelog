@@ -60,7 +60,9 @@ V3.3 Rambo is a modified firmware for the E-Mu SP12 with Rambo 20 second sound m
 ## 4. Bug fixes from v2.6
 - Tap tempo reads taps input at 95 at 95.0 (v2.6 showed 95.0 and 94.0)
 - Time Signature screen - with swing other than 50% no longer fills the display with junk and loses your keys.
-- STEP mode - leaving it with SET-UP, CASSETTE/DISK or SYNC no longer drops the step you have just entered.
+- STEP mode - exiting with SET-UP, CASSETTE/DISK or SYNC no longer drops the step you have just entered.
+- Step mode and segment recording - switching off no longer empties the segment you are editing, it comes back as it was when last played
+  through its end (v2.6 would clear it).
 - Verify Sequences after power-up compares the songs too (v2.6 said "Verify OK" for a changed song).
 - A damaged or cut-short sequence file - editing its damaged segment or song no longer overwrites the rest of memory.
 - The sequence catalog lists exactly the segments a file holds (v2.6 missed about one in 256 and listed erased ones).
