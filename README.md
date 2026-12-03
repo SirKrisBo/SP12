@@ -2,6 +2,9 @@
 
 **You'll need to remove IC48 and pick up a cable that can interpose the socket and connect to the PCB. This means moving the fly wire from IC83 and the capacitor on IC48 and reconnecting as per the install instructions (see also pages 94-95 of the service manual for reference).**
 
+**URGENT NOTICE BEFORE YOU BUILD**
+**The listed connector for IC48 identifies pin 1 at the top left, but this still connects to the second wire of the ribbon. See the BOM in the install guide for further details.**
+
 If you don't do this, you may lose memory on power on.
 
 This project increases total available sample memory in the SP12 to 20s.
