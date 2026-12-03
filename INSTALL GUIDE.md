@@ -10,6 +10,7 @@ V1.2 of the PCB corrects this and the below parts
 Failing to rectify this will not damage your SP12, but it won't work because the right hand column of pins on J1 all have no connection. 
 
 **About**
+
 This mod replaces the SP12 sound memory (RAM and ROM) with two 512KB SRAMs although it can be done with 1 x 512KB and 1 x 256KB, I just use 2 x 512KB for simplicity. This gives 20s of battery-backed sample memory when a new firmware is installed (V3.0 Rambo).
 
 **BEFORE YOU START**
