@@ -5,6 +5,8 @@
 **1. Connect the 16-way connecter as picture in J1 Alignment.jpg**
 **2. Replace the part J1 (16-way IDC heaer) with https://www.digikey.com.au/en/products/detail/cvilux-usa/CA2316PA10Z/15519140 and solder to the UNDERSIDE of the PCB**
 
+V1.2 of the PCB corrects this and the below parts 
+
 Failing to rectify this will not damage your SP12, but it won't work because the right hand column of pins on J1 all have no connection. 
 
 This mod replaces the SP12 sound memory (RAM and ROM) with two 512KB SRAMs although it can be done with 1 x 512KB and 1 x 256KB, I just use 2 x 512KB for simplicity. This gives 20s of battery-backed sample memory when a new firmware is installed (V3.0 Rambo).
@@ -33,9 +35,10 @@ R2                10K 1/4W                 https://www.digikey.com.au/en/product
 CN2               36-way IDC pin socket    https://www.digikey.com.au/en/products/detail/sullins-connector-solutions/PPPC182LFBN-RC/810257
 CN3               36-way IDC pin header    https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/SSK03-MPH-254-B18/28772107
 J1                16-way IDC pin header    https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/SSK03-MPH-254-B8/28772204
-                                           (https://www.digikey.com.au/en/products/detail/cvilux-usa/CA2316PA10Z/15519140 if you have a PCB earlier than V1.2)
 
-(note: you can use a 25KB SRAM for LSB1 but the AS6C4008-55PCN are a reasonable price and easy to find in stock)
+Note for J1: https://www.digikey.com.au/en/products/detail/cvilux-usa/CA2316PA10Z/15519140 on underside of PBC if you do not have a PCB V1.2 or later
+
+(note: you can use a 256KB SRAM for LSB1 but the AS6C4008-55PCN are a reasonable price and easy to find in stock)
 
 36-way Ribbon     Cable
 Part              Value                    Link
