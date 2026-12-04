@@ -51,7 +51,7 @@ My IDC tool       HT-214                   https://www.aliexpress.com/item/10050
 
 16-way Ribbon Cable
 Part              Value                    Link
-IC48 adaptor      ADIP 16Z-LC              https://www.digikey.com.au/en/products/detail/cw-industries/CWR-130-16-0203/1122540
+IC48 adaptor      ADIP 16Z-LC              https://www.digikey.com.au/en/products/detail/assmann-wsw-components/ADIP-16Z-LC/924320
 16-way IDC        D89136-0101HK            https://www.digikey.com.au/en/products/detail/cvilux-usa/CA2116SA100/15519178
 Ribbon cable      3365/16 300              https://www.digikey.com.au/en/products/detail/3m/3365-16-300/1107219
 
